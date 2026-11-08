@@ -1,0 +1,25 @@
+{# knowledgex/app/templates/editing/index.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import doc_select %}
+{% block title %}Editing{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Document Editing</h1><p class="muted">Describe a change in plain language, review the preview, then accept or reject. Originals are never overwritten.</p></div></div>
+{% if not documents %}
+<div class="empty card"><h3>No editable documents</h3><p>Editing supports DOCX, XLSX, PPTX, TXT, MD and CSV files. <a href="{{ url_for('documents.list_documents') }}">Upload one</a>.</p></div>
+{% else %}
+<section class="card" data-editor aria-labelledby="h-edit">
+  <h2 class="card-title" id="h-edit">Edit instruction</h2>
+  <div class="grid grid-2">
+    <div class="field">{{ doc_select(documents) }}</div>
+    <div class="field"><label for="model-ed">AI model</label><select class="select" id="model-ed" data-model-select><option value="">Loading models…</option></select></div>
+  </div>
+  <div class="field"><label for="instr">What should change?</label><textarea class="textarea" id="instr" data-instruction maxlength="2000" placeholder="For example: change the tone of the introduction to be more formal"></textarea></div>
+  <button type="button" class="btn btn-primary" data-propose>Preview change</button>
+
+  <h3 class="mt-5">Pending previews</h3>
+  <div data-proposals><p class="muted">Choose a document to see its previews.</p></div>
+  <h3 class="mt-5">Version history</h3>
+  <ul class="version-list" data-versions></ul>
+</section>
+{% endif %}
+{% endblock %}

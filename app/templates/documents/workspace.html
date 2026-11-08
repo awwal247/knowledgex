@@ -1,0 +1,81 @@
+{# knowledgex/app/templates/documents/workspace.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import badge, filesize, verification %}
+{% block title %}{{ document.filename }}{% endblock %}
+{% block content %}
+{% set uid = 'ws' %}
+<div class="page-head">
+  <div>
+    <h1 class="truncate">{{ document.filename }}</h1>
+    <p class="muted">{{ badge(document.processing_status) }} · {{ filesize(document.file_size) }} · {{ document.file_type }}</p>
+  </div>
+  <div class="row">
+    <button type="button" class="btn btn-secondary fav-btn" data-fav="{{ document.public_id }}" aria-pressed="{{ 'true' if document.is_favorite else 'false' }}">{{ '★ Favourite' if document.is_favorite else '☆ Favourite' }}</button>
+    <button type="button" class="btn btn-secondary" data-delete-doc="{{ document.public_id }}" data-name="{{ document.filename }}" data-redirect="{{ url_for('documents.list_documents') }}">Delete</button>
+  </div>
+</div>
+
+{% if document.processing_status != 'indexed' %}
+<div class="alert alert-warning">This document isn't ready for chat, analysis or editing{% if document.status_detail %}: {{ document.status_detail }}{% endif %}.</div>
+{% endif %}
+
+<div class="workspace">
+  <div class="stack">
+    <section class="panel panel-large" aria-labelledby="h-preview">
+      <h2 class="card-title" id="h-preview">Preview</h2>
+      <div data-preview data-doc-id="{{ document.public_id }}"><p class="muted">Loading preview…</p></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-verify">
+      <h2 class="card-title" id="h-verify">Verification report</h2>
+      {{ verification(document) }}
+      {% if document.status_detail %}<p class="muted small">{{ document.status_detail }}</p>{% endif %}
+    </section>
+
+    {% if document.processing_status == 'indexed' %}
+    <section class="panel" aria-labelledby="h-export" data-export data-doc-id="{{ document.public_id }}">
+      <h2 class="card-title" id="h-export">Export</h2>
+      <div class="grid grid-2">
+        <div class="field"><label for="fmt-ws">Format</label><select class="select" id="fmt-ws" data-format-select></select></div>
+        <div class="field"><label for="ver-ws">Version</label><select class="select" id="ver-ws" data-version-select></select></div>
+      </div>
+      <button type="button" class="btn btn-primary" data-export-button>Download</button>
+      <div class="mt-4" data-warnings></div>
+      <p class="small muted">Converting between formats can lose layout or formatting. Notes appear here after each conversion.</p>
+    </section>
+    {% endif %}
+  </div>
+
+  {% if document.processing_status == 'indexed' %}
+  <div class="stack">
+    <section class="panel panel-large" aria-labelledby="h-chat" data-chat data-doc-id="{{ document.public_id }}">
+      <h2 class="card-title" id="h-chat">Ask about this document</h2>
+      <div class="messages" data-messages aria-live="polite"></div>
+      {% include "components/chat_form.html" %}
+    </section>
+
+    <section class="panel" aria-labelledby="h-analysis" data-analysis data-doc-id="{{ document.public_id }}">
+      <h2 class="card-title" id="h-analysis">Analysis</h2>
+      <div class="field"><label for="model-an">AI model</label><select class="select" id="model-an" data-model-select><option value="">Loading models…</option></select></div>
+      {% include "components/analysis_tasks.html" %}
+    </section>
+
+    {% if editable %}
+    <section class="panel" aria-labelledby="h-edit" data-editor data-doc-id="{{ document.public_id }}">
+      <h2 class="card-title" id="h-edit">Edit with instructions</h2>
+      <p class="muted small">You'll see a before/after preview first. Nothing is saved until you accept it, and the original file is never overwritten.</p>
+      <div class="field"><label for="model-ed">AI model</label><select class="select" id="model-ed" data-model-select><option value="">Loading models…</option></select></div>
+      <div class="field"><label for="instr-ws">What should change?</label><textarea class="textarea" id="instr-ws" data-instruction maxlength="2000" placeholder="For example: fix grammar in the introduction"></textarea></div>
+      <button type="button" class="btn btn-primary" data-propose>Preview change</button>
+      <h3 class="mt-5">Pending previews</h3>
+      <div data-proposals></div>
+      <h3 class="mt-5">Version history</h3>
+      <ul class="version-list" data-versions></ul>
+    </section>
+    {% else %}
+    <section class="panel"><h2 class="card-title">Editing</h2><p class="muted">Editing isn't available for {{ document.file_type }} files. You can still convert it to an editable format from Export.</p></section>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

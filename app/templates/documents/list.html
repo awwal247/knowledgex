@@ -1,0 +1,48 @@
+{# knowledgex/app/templates/documents/list.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import badge, filesize %}
+{% block title %}My Documents{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My Documents</h1><p class="muted">Originals are never changed. Edits become separate versions.</p></div></div>
+
+<section class="card card-soft mb-4" aria-labelledby="h-upload">
+  <h2 class="card-title" id="h-upload">Upload</h2>
+  {% include "components/uploader.html" %}
+</section>
+
+<nav class="tabs" aria-label="Filter by status">
+  <a class="tab" href="{{ url_for('documents.list_documents') }}" {% if not active_status %}aria-current="page"{% endif %}>All</a>
+  {% for s in ['indexed', 'processing', 'failed', 'rejected'] %}
+  <a class="tab" href="{{ url_for('documents.list_documents', status=s) }}" {% if active_status == s %}aria-current="page"{% endif %}>{{ s|capitalize }}</a>
+  {% endfor %}
+</nav>
+
+{% if documents %}
+<div class="table-wrap">
+  <table class="table">
+    <caption class="visually-hidden">Your documents</caption>
+    <thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Status</th><th scope="col">Added</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for d in documents %}
+      <tr data-doc-row>
+        <td class="truncate">
+          {% if d.processing_status == 'indexed' %}<a href="{{ url_for('documents.workspace', doc_id=d.public_id) }}">{{ d.filename }}</a>{% else %}{{ d.filename }}{% endif %}
+          {% if d.status_detail %}<div class="muted small">{{ d.status_detail }}</div>{% endif %}
+        </td>
+        <td class="mono">{{ d.file_type }}</td>
+        <td class="nowrap">{{ filesize(d.file_size) }}</td>
+        <td>{{ badge(d.processing_status) }}</td>
+        <td class="nowrap">{{ d.created_at.strftime('%b %d, %Y') }}</td>
+        <td class="nowrap">
+          <button type="button" class="btn btn-secondary btn-small fav-btn" data-fav="{{ d.public_id }}" aria-pressed="{{ 'true' if d.is_favorite else 'false' }}">{{ '★ Favourite' if d.is_favorite else '☆ Favourite' }}</button>
+          <button type="button" class="btn btn-secondary btn-small" data-delete-doc="{{ d.public_id }}" data-name="{{ d.filename }}">Delete</button>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty card"><h3>No documents{% if active_status %} with status “{{ active_status }}”{% endif %}</h3><p>Upload a file to see it here.</p></div>
+{% endif %}
+{% endblock %}

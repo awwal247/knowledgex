@@ -1,0 +1,17 @@
+{# knowledgex/app/templates/components/chat_form.html #}
+<form class="composer" data-chat-form>
+  <div class="row mb-4">
+    <label class="visually-hidden" for="model-chat-{{ uid|default('c') }}">AI model</label>
+    <select class="select grow" id="model-chat-{{ uid|default('c') }}" data-model-select><option value="">Loading models…</option></select>
+    {% if config.get('EXA_API_KEY') %}
+    <label class="check mb-0"><input type="checkbox" data-web> <span>Include web research (shown separately)</span></label>
+    {% endif %}
+  </div>
+  <div class="composer-row">
+    <label class="visually-hidden" for="question-{{ uid|default('c') }}">Your question</label>
+    <textarea class="textarea grow" id="question-{{ uid|default('c') }}" rows="2" maxlength="4000" placeholder="Ask a question about your documents…" required></textarea>
+    <button type="submit" class="btn btn-primary">Ask</button>
+    <button type="button" class="btn btn-secondary hidden" data-stop>Stop</button>
+  </div>
+  <p class="small muted mt-4">Answers cite your documents. Press Ctrl/⌘ + Enter to send.</p>
+</form>

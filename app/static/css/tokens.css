@@ -1,0 +1,53 @@
+/* knowledgex/app/static/css/tokens.css */
+:root {
+  --canvas: #faf9f5;
+  --surface: #ffffff;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-strong: #e8e0d2;
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --on-primary: #ffffff;
+  --link: #a9583e;
+  --ink: #141413;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --hairline: #e6dfd8;
+  --dark: #181715;
+  --dark-elevated: #252320;
+  --dark-soft: #1f1e1b;
+  --on-dark: #faf9f5;
+  --on-dark-soft: #a09d96;
+  --success: #3f8f55;
+  --warning: #9a7208;
+  --error: #c64545;
+  --success-bg: #e4f2e8;
+  --warning-bg: #f6ecc9;
+  --error-bg: #f7e1e1;
+  --info-bg: #e6eef2;
+  --focus-ring: rgba(204, 120, 92, 0.35);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 96px;
+
+  --radius-badge: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --font-display: "Cormorant Garamond", "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --content-max: 1200px;
+  --nav-height: 64px;
+  --shadow-soft: 0 2px 10px rgba(20, 20, 19, 0.08);
+}

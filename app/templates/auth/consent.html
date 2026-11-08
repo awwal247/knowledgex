@@ -1,0 +1,22 @@
+{# knowledgex/app/templates/auth/consent.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import csrf %}
+{% block title %}Updated policies{% endblock %}
+{% block content %}
+<div class="auth-wrap card">
+  <h1>We've updated our policies</h1>
+  <p>Review and accept the current versions to keep using KnowledgeX.</p>
+  <form method="post">
+    {{ csrf() }}
+    <div class="check">
+      <input type="checkbox" id="accept_privacy" name="accept_privacy" value="1" required>
+      <label for="accept_privacy">I agree to the <a href="{{ url_for('auth.privacy_policy') }}" target="_blank" rel="noopener">Privacy Policy</a> (version {{ privacy_version }}).</label>
+    </div>
+    <div class="check">
+      <input type="checkbox" id="accept_terms" name="accept_terms" value="1" required>
+      <label for="accept_terms">I agree to the <a href="{{ url_for('auth.terms_of_service') }}" target="_blank" rel="noopener">Terms of Service</a> (version {{ terms_version }}).</label>
+    </div>
+    <button class="btn btn-primary" type="submit">Accept and continue</button>
+  </form>
+</div>
+{% endblock %}

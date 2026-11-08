@@ -1,0 +1,25 @@
+{# knowledgex/app/templates/legal/privacy.html #}
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+{% block content %}
+<article class="stack">
+  <div class="alert alert-warning" role="note"><strong>Draft for legal review.</strong> This text is a placeholder and must be reviewed and approved by the product owner and legal counsel before public launch. Retention periods are not final.</div>
+  <h1>Privacy Policy</h1>
+  <p class="muted">Version {{ privacy_version }}</p>
+  <h2>What we store</h2>
+  <p>Your account details (username, email, password hash), the documents you upload and the versions you create, passages extracted from them for search, your conversations, and security audit events that do not contain document contents.</p>
+  <h2>How documents are handled</h2>
+  <p>Uploaded files are verified and scanned before processing, then stored in a private storage bucket. Extracted text is split into passages and converted to numeric embeddings so we can find relevant passages when you ask a question.</p>
+  <h2>Third-party processors</h2>
+  <ul>
+    <li><strong>Supabase</strong> stores your files in private object storage.</li>
+    <li><strong>OpenRouter</strong> receives your questions and the passages retrieved from your documents so a language model can answer. The model provider you pick may apply its own terms.</li>
+    <li><strong>Exa AI</strong> receives your question only when you turn on web research for that question.</li>
+    <li><strong>Cloudflare</strong> provides Turnstile bot protection on sign-in forms and may process request metadata.</li>
+  </ul>
+  <h2>Your controls</h2>
+  <p>In Settings you can delete individual documents, versions and conversations, export your personal data, and request deletion of your whole account. Account deletion removes database records, stored files and indexed passages, except limited deletion and security metadata that may be kept where the law requires.</p>
+  <h2>Contact</h2>
+  <p>Questions about privacy: use the contact address configured for this deployment.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,51 @@
+{# knowledgex/app/templates/conversion/index.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import doc_select %}
+{% block title %}Convert & Generate{% endblock %}
+{% block content %}
+{% set uid = 'cv' %}
+<div class="page-head"><div><h1>Convert &amp; Generate</h1><p class="muted">Convert a document to another format, or generate a new file from a description.</p></div></div>
+
+{% if not libreoffice %}
+<div class="alert alert-warning" role="note">Conversion of older Office formats (DOC, XLS, PPT) and some ODF conversions needs LibreOffice, which isn't installed on this server.</div>
+{% endif %}
+
+<div class="grid grid-2">
+  <section class="card" data-export aria-labelledby="h-convert">
+    <h2 class="card-title" id="h-convert">Convert a document</h2>
+    {% if documents %}
+    <div class="field">{{ doc_select(documents) }}</div>
+    <div class="grid grid-2">
+      <div class="field"><label for="fmt-cv">Format</label><select class="select" id="fmt-cv" data-format-select><option value="">Choose a document</option></select></div>
+      <div class="field"><label for="ver-cv">Version</label><select class="select" id="ver-cv" data-version-select><option value="current">Current version</option></select></div>
+    </div>
+    <button type="button" class="btn btn-primary" data-export-button>Convert and download</button>
+    <div class="mt-4" data-warnings></div>
+    <p class="small muted">Formatting, images and tables are kept where the target format supports them. Fidelity is not guaranteed; notes appear after each conversion.</p>
+    {% else %}
+    <p class="muted">No processed documents yet. <a href="{{ url_for('documents.list_documents') }}">Upload one</a>.</p>
+    {% endif %}
+  </section>
+
+  <section class="card" data-generate aria-labelledby="h-generate">
+    <h2 class="card-title" id="h-generate">Generate a new file</h2>
+    <div class="field"><label for="prompt-gen">What should it contain?</label><textarea class="textarea" id="prompt-gen" data-prompt maxlength="4000" placeholder="For example: a one-page summary of the selected documents as a slide deck"></textarea></div>
+    <div class="grid grid-2">
+      <div class="field"><label for="fmt-gen">Format</label>
+        <select class="select" id="fmt-gen" data-gen-format>
+          {% for f in ['docx', 'pdf', 'pptx', 'xlsx', 'csv', 'json', 'md', 'txt', 'html'] %}<option value="{{ f }}">{{ f|upper }}</option>{% endfor %}
+        </select></div>
+      <div class="field"><label for="model-gen">AI model</label><select class="select" id="model-gen" data-model-select><option value="">Loading models…</option></select></div>
+    </div>
+    {% if documents %}
+    <fieldset class="field"><legend>Use these documents as reference (optional, up to 5)</legend>
+      {% for d in documents %}
+      <div class="check"><input type="checkbox" name="gen-doc" id="gen-{{ d.public_id }}" value="{{ d.public_id }}"><label for="gen-{{ d.public_id }}">{{ d.filename }}</label></div>
+      {% endfor %}
+    </fieldset>
+    {% endif %}
+    <button type="button" class="btn btn-primary" data-generate-button>Generate and download</button>
+    <div class="mt-4" data-warnings></div>
+  </section>
+</div>
+{% endblock %}

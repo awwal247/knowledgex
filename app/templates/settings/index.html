@@ -1,0 +1,51 @@
+{# knowledgex/app/templates/settings/index.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import badge %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Settings</h1><p class="muted">Privacy &amp; Security</p></div></div>
+
+<div data-settings class="stack">
+  <section class="card" aria-labelledby="h-appearance">
+    <h2 class="card-title" id="h-appearance">Appearance</h2>
+    <p>Current theme: <strong>{{ current_user.theme }}</strong></p>
+    <button type="button" class="btn btn-secondary" data-theme-toggle>Switch between light and dark</button>
+  </section>
+
+  <section class="card" aria-labelledby="h-consent">
+    <h2 class="card-title" id="h-consent">Policies you've accepted</h2>
+    {% if consent %}
+    <p>Privacy Policy version {{ consent.privacy_version }} and Terms of Service version {{ consent.terms_version }}, accepted {{ consent.accepted_at.strftime('%b %d, %Y %H:%M') }} UTC.</p>
+    {% else %}<p class="muted">No consent record found.</p>{% endif %}
+    <p class="mb-0"><a href="{{ url_for('auth.privacy_policy') }}">Privacy Policy</a> · <a href="{{ url_for('auth.terms_of_service') }}">Terms of Service</a></p>
+  </section>
+
+  <section class="card" aria-labelledby="h-data">
+    <h2 class="card-title" id="h-data">Your data</h2>
+    <p>Documents, versions and conversations are kept until you delete them. You have <strong>{{ documents|length }}</strong> document(s) and <strong data-convo-count>{{ conversation_count }}</strong> conversation(s).</p>
+    <div class="row">
+      <a class="btn btn-secondary" href="/api/settings/privacy/export" download>Export my data (JSON)</a>
+      <button type="button" class="btn btn-secondary" data-delete-conversations>Delete all conversations</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-docs">
+    <h2 class="card-title" id="h-docs">Documents</h2>
+    {% if documents %}
+    <ul class="version-list">
+      {% for d in documents %}
+      <li data-doc-row><span class="grow truncate">{{ d.filename }}</span>{{ badge(d.processing_status) }}
+        <button type="button" class="btn btn-secondary btn-small" data-delete-doc="{{ d.public_id }}" data-name="{{ d.filename }}">Delete</button></li>
+      {% endfor %}
+    </ul>
+    <p class="small muted">To delete a single version, open the document and use Version history.</p>
+    {% else %}<p class="muted">No documents.</p>{% endif %}
+  </section>
+
+  <section class="card danger-zone" aria-labelledby="h-danger">
+    <h2 class="card-title" id="h-danger">Delete account</h2>
+    <p>Permanently removes your account, documents, versions, indexed passages and conversations. This can't be undone.</p>
+    <button type="button" class="btn btn-danger" data-delete-account>Delete my account…</button>
+  </section>
+</div>
+{% endblock %}

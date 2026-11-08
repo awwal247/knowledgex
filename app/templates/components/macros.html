@@ -1,0 +1,50 @@
+{# knowledgex/app/templates/components/macros.html #}
+{% macro badge(status) -%}
+<span class="badge badge-{{ status }}">{{ status }}</span>
+{%- endmacro %}
+
+{% macro filesize(n) -%}
+{%- if n is none -%}
+{%- elif n < 1024 -%}{{ n }} B
+{%- elif n < 1048576 -%}{{ '%.1f'|format(n / 1024) }} KB
+{%- else -%}{{ '%.1f'|format(n / 1048576) }} MB
+{%- endif -%}
+{%- endmacro %}
+
+{% macro turnstile() -%}
+{% if turnstile_site_key %}
+<div class="cf-turnstile field" data-sitekey="{{ turnstile_site_key }}"></div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer nonce="{{ csp_nonce }}"></script>
+{% endif %}
+{%- endmacro %}
+
+{% macro csrf() -%}
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{%- endmacro %}
+
+{% macro doc_select(documents, selected=None) -%}
+<label for="doc-select">Document</label>
+<select class="select" id="doc-select" data-doc-select>
+  <option value="">Choose a document…</option>
+  {% for d in documents %}
+  <option value="{{ d.public_id }}" {% if selected == d.public_id %}selected{% endif %}>{{ d.filename }}</option>
+  {% endfor %}
+</select>
+{%- endmacro %}
+
+{% macro verification(doc) -%}
+{% set r = doc.verification_report or {} %}
+<dl class="report">
+  <dt>Filename</dt><dd>{{ r.get('filename') or doc.filename }}</dd>
+  <dt>Detected format</dt><dd>{{ r.get('detected_format') or doc.file_type }}</dd>
+  <dt>Size</dt><dd>{{ filesize(r.get('file_size') or doc.file_size) }}</dd>
+  <dt>Integrity</dt><dd>{{ r.get('integrity') or 'not recorded' }}</dd>
+  <dt>Malware scan</dt><dd>{{ r.get('malware_scan') or 'not recorded' }}</dd>
+  <dt>Eligible for processing</dt><dd>{{ 'Yes' if r.get('eligible') else 'No' }}</dd>
+</dl>
+{% if r.get('warnings') or r.get('rejection_reasons') %}
+<ul>
+  {% for item in (r.get('rejection_reasons') or []) + (r.get('warnings') or []) %}<li>{{ item }}</li>{% endfor %}
+</ul>
+{% endif %}
+{%- endmacro %}

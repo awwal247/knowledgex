@@ -1,0 +1,40 @@
+{# knowledgex/app/templates/auth/register.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import turnstile, csrf %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+<div class="auth-wrap card">
+  <h1>Create your account</h1>
+  <form method="post" novalidate>
+    {{ csrf() }}
+    <div class="field">
+      <label for="username">Username</label>
+      <input class="input" id="username" name="username" autocomplete="username" required minlength="2" maxlength="64" value="{{ username or '' }}">
+    </div>
+    <div class="field">
+      <label for="email">Email</label>
+      <input class="input" id="email" name="email" type="email" autocomplete="email" required value="{{ email or '' }}">
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input class="input" id="password" name="password" type="password" autocomplete="new-password" required minlength="10">
+      <div class="hint">At least 10 characters.</div>
+    </div>
+    <div class="field">
+      <label for="confirm_password">Confirm password</label>
+      <input class="input" id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" required>
+    </div>
+    <div class="check">
+      <input type="checkbox" id="accept_privacy" name="accept_privacy" value="1" required>
+      <label for="accept_privacy">I have read and agree to the <a href="{{ url_for('auth.privacy_policy') }}" target="_blank" rel="noopener">Privacy Policy</a> (version {{ privacy_version }}).</label>
+    </div>
+    <div class="check">
+      <input type="checkbox" id="accept_terms" name="accept_terms" value="1" required>
+      <label for="accept_terms">I have read and agree to the <a href="{{ url_for('auth.terms_of_service') }}" target="_blank" rel="noopener">Terms of Service</a> (version {{ terms_version }}).</label>
+    </div>
+    {{ turnstile() }}
+    <button class="btn btn-primary" type="submit">Create account</button>
+  </form>
+  <p class="mt-5 small">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p>
+</div>
+{% endblock %}

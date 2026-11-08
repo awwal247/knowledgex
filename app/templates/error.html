@@ -1,0 +1,11 @@
+{# knowledgex/app/templates/error.html #}
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="empty">
+  <p class="muted mono">{{ code }}</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <p><a class="btn btn-primary" href="{{ url_for('dashboard.home') }}">Back to KnowledgeX</a></p>
+</div>
+{% endblock %}

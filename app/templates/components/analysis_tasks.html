@@ -1,0 +1,18 @@
+{# knowledgex/app/templates/components/analysis_tasks.html #}
+{% set task_labels = [
+  ('summary', 'Summary'), ('section_summary', 'Section summary'), ('key_points', 'Key points'),
+  ('extract', 'Extract information'), ('tables', 'Table analysis'), ('numeric', 'Numerical analysis'),
+  ('inconsistencies', 'Find inconsistencies'), ('grammar', 'Grammar'), ('structure', 'Structure'),
+  ('keywords', 'Keywords')
+] %}
+<div class="field">
+  <label for="focus-{{ uid }}">Focus (optional)</label>
+  <input class="input" id="focus-{{ uid }}" data-focus maxlength="500" placeholder="For example: the payment terms section">
+  <div class="hint">Used by section summaries and to steer other analyses. Numerical analysis and keywords run on the file itself, without AI.</div>
+</div>
+<div class="row" role="group" aria-label="Analysis types">
+  {% for key, label in task_labels %}
+  <button type="button" class="btn btn-secondary btn-small" data-task="{{ key }}">{{ label }}</button>
+  {% endfor %}
+</div>
+<div class="mt-5" data-result aria-live="polite"></div>

@@ -1,0 +1,78 @@
+{# knowledgex/app/templates/dashboard/index.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import badge %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Welcome, {{ current_user.username }}</h1>
+    <p class="muted">{{ total }} document{{ '' if total == 1 else 's' }} in your workspace.</p>
+  </div>
+</div>
+
+<section class="card card-soft mb-4" aria-labelledby="h-upload">
+  <h2 class="card-title" id="h-upload">Upload documents</h2>
+  {% include "components/uploader.html" %}
+</section>
+
+<section aria-labelledby="h-status" class="mb-4">
+  <h2 id="h-status">Processing status</h2>
+  <div class="grid grid-4">
+    {% for status in ['indexed', 'processing', 'failed', 'rejected'] %}
+    <div class="card"><div class="stat">{{ counts.get(status, 0) }}</div><div class="muted">{{ status }}</div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="h-actions" class="mb-4">
+  <h2 id="h-actions">Quick actions</h2>
+  <div class="row">
+    <a class="btn btn-primary" href="{{ url_for('chat.chat_home') }}">Chat with documents</a>
+    <a class="btn btn-secondary" href="{{ url_for('analysis.analysis_home') }}">Analyse</a>
+    <a class="btn btn-secondary" href="{{ url_for('editing.editing_home') }}">Edit</a>
+    <a class="btn btn-secondary" href="{{ url_for('conversion.convert_home') }}">Convert or generate</a>
+  </div>
+</section>
+
+<div class="grid grid-2">
+  <section aria-labelledby="h-recent">
+    <h2 id="h-recent">Recent documents</h2>
+    {% if recent %}
+    <div class="stack">
+      {% for d in recent %}
+      <div class="card row row-between">
+        <div class="grow">
+          <a href="{{ url_for('documents.workspace', doc_id=d.public_id) }}"><strong class="truncate">{{ d.filename }}</strong></a>
+          <div class="muted small">{{ d.created_at.strftime('%b %d, %Y') }}</div>
+        </div>
+        {{ badge(d.processing_status) }}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty card"><h3>No documents yet</h3><p>Upload a file above to get started.</p></div>
+    {% endif %}
+  </section>
+
+  <section aria-labelledby="h-activity">
+    <h2 id="h-activity">Recent activity</h2>
+    {% if activity %}
+    <ul class="version-list card">
+      {% for item in activity %}
+      <li><span class="grow">{{ item.label }}</span><span class="muted small">{{ item.at.strftime('%b %d, %H:%M') }}</span></li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <div class="empty card"><p>Nothing yet.</p></div>
+    {% endif %}
+    {% if favorites %}
+    <h2 class="mt-5">Favourites</h2>
+    <div class="stack">
+      {% for d in favorites %}
+      <div class="card"><a href="{{ url_for('documents.workspace', doc_id=d.public_id) }}">{{ d.filename }}</a></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{# knowledgex/app/templates/chat/index.html #}
+{% extends "base.html" %}
+{% block title %}Document Chat{% endblock %}
+{% block content %}
+{% set uid = 'main' %}
+<div class="page-head"><div><h1>Document Chat</h1><p class="muted">Answers are grounded in the documents you select, with citations.</p></div>
+  <a class="btn btn-secondary" href="{{ url_for('chat.chat_home') }}">New conversation</a></div>
+
+<div class="chat-layout" data-chat data-conversation="{{ active.public_id if active else '' }}">
+  <aside aria-label="Conversations and documents" class="stack">
+    <section class="card">
+      <h2 class="card-title">Documents</h2>
+      {% if documents %}
+      {% for d in documents %}
+      <div class="check"><input type="checkbox" name="doc" id="doc-{{ d.public_id }}" value="{{ d.public_id }}" {% if loop.first and not active %}checked{% endif %}><label for="doc-{{ d.public_id }}">{{ d.filename }}</label></div>
+      {% endfor %}
+      {% else %}
+      <p class="muted">No processed documents yet. <a href="{{ url_for('documents.list_documents') }}">Upload one</a>.</p>
+      {% endif %}
+    </section>
+    <section class="card">
+      <h2 class="card-title">History</h2>
+      {% if conversations %}
+      <ul class="convo-list">
+        {% for c in conversations %}
+        <li>
+          <a href="{{ url_for('chat.chat_conversation', conversation_id=c.public_id) }}" {% if active and active.public_id == c.public_id %}aria-current="page"{% endif %}>{{ c.title }}</a>
+          <button type="button" class="btn btn-icon btn-small" data-delete-convo="{{ c.public_id }}" aria-label="Delete conversation {{ c.title }}">✕</button>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="muted">No conversations yet.</p>{% endif %}
+    </section>
+  </aside>
+
+  <section class="panel panel-large chat-main" aria-label="Conversation">
+    <div class="messages" data-messages aria-live="polite">
+      {% if not active %}<div class="empty"><h3>Ask your first question</h3><p>Select one or more documents, then ask. Follow-up questions keep the conversation context.</p></div>{% endif %}
+    </div>
+    {% include "components/chat_form.html" %}
+  </section>
+</div>
+{% endblock %}

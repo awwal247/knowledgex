@@ -1,0 +1,33 @@
+{# knowledgex/app/templates/analysis/index.html #}
+{% extends "base.html" %}
+{% from "components/macros.html" import doc_select %}
+{% block title %}Analysis{% endblock %}
+{% block content %}
+{% set uid = 'an' %}
+<div class="page-head"><div><h1>Document Analysis</h1><p class="muted">Summaries, extraction, tables, numbers, inconsistencies, grammar, structure and keywords.</p></div></div>
+{% if not documents %}
+<div class="empty card"><h3>No processed documents</h3><p><a href="{{ url_for('documents.list_documents') }}">Upload a document</a> to analyse it.</p></div>
+{% else %}
+<div class="grid grid-2">
+  <section class="card" data-analysis aria-labelledby="h-single">
+    <h2 class="card-title" id="h-single">Analyse one document</h2>
+    <div class="field">{{ doc_select(documents) }}</div>
+    <div class="field"><label for="model-an">AI model</label><select class="select" id="model-an" data-model-select><option value="">Loading models…</option></select></div>
+    {% include "components/analysis_tasks.html" %}
+
+    <hr>
+    <h2 class="card-title">Compare documents</h2>
+    <p class="muted small">Select 2 to 5 documents. The focus above is used if filled in.</p>
+    {% for d in documents %}
+    <div class="check"><input type="checkbox" name="compare-doc" id="cmp-{{ d.public_id }}" value="{{ d.public_id }}"><label for="cmp-{{ d.public_id }}">{{ d.filename }}</label></div>
+    {% endfor %}
+    <button type="button" class="btn btn-primary" data-compare>Compare selected</button>
+  </section>
+  <section class="card card-soft" aria-labelledby="h-notes">
+    <h2 class="card-title" id="h-notes">About these results</h2>
+    <p>AI analyses are built from your document's indexed text and cite the passages they used. Keyword and numerical analysis run directly on the file with no AI.</p>
+    <p class="mb-0 muted">Treat AI results as a starting point, not a verified record.</p>
+  </section>
+</div>
+{% endif %}
+{% endblock %}

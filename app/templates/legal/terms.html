@@ -1,0 +1,20 @@
+{# knowledgex/app/templates/legal/terms.html #}
+{% extends "base.html" %}
+{% block title %}Terms of Service{% endblock %}
+{% block content %}
+<article class="stack">
+  <div class="alert alert-warning" role="note"><strong>Draft for legal review.</strong> This text is a placeholder and must be reviewed and approved by the product owner and legal counsel before public launch.</div>
+  <h1>Terms of Service</h1>
+  <p class="muted">Version {{ terms_version }}</p>
+  <h2>Using KnowledgeX</h2>
+  <p>KnowledgeX helps you analyse, edit, convert and generate documents. You may upload only files you have the right to use.</p>
+  <h2>AI output</h2>
+  <p>AI-generated answers, analyses and edits can contain errors. Check cited sources and review every proposed edit before accepting it. External web research is shown separately from answers based on your documents.</p>
+  <h2>Your content</h2>
+  <p>You keep ownership of your documents. Edits never overwrite your original file; each accepted edit becomes a separate version.</p>
+  <h2>Acceptable use</h2>
+  <p>Don't upload malware, attempt to access other people's data, or abuse the service's rate limits.</p>
+  <h2>Changes</h2>
+  <p>When these terms change, you will be asked to accept the new version before continuing.</p>
+</article>
+{% endblock %}

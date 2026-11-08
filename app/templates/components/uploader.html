@@ -1,0 +1,13 @@
+{# knowledgex/app/templates/components/uploader.html #}
+<div data-uploader>
+  <label class="dropzone" for="file-input">
+    <input id="file-input" type="file" multiple accept=".pdf,.docx,.doc,.odt,.rtf,.txt,.md,.pptx,.ppt,.odp,.xlsx,.xls,.csv,.ods,.json,.xml,.html,.png,.jpg,.jpeg,.tiff,.zip">
+    <strong>Drop files here or choose files</strong>
+    <p class="muted small mb-0">PDF, Word, text, presentations, spreadsheets, data files, images and ZIP. Up to 10 files, {{ config['MAX_UPLOAD_MB'] }} MB each. Every file is verified and scanned before it's processed.</p>
+  </label>
+  <ul class="upload-list" data-upload-list aria-live="polite"></ul>
+  <div class="row mt-4">
+    <button type="button" class="btn btn-primary" data-upload-button disabled>Upload and process</button>
+    <a class="btn btn-secondary hidden" data-refresh href="">Refresh list</a>
+  </div>
+</div>
